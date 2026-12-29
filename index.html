@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Call on Demand — Super-App Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- AUTH / ONBOARDING SCREEN -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-shell">
+      <div class="auth-brand-panel">
+        <div class="brand-logo">
+          <div class="brand-mark"><img src="/assets/icon.jpg" alt="Call on Demand" /></div>
+          <div>
+            <h1>Call on Demand</h1>
+            <p class="muted">Management-Approved Digital Services Platform</p>
+          </div>
+        </div>
+        <div class="auth-feature-list">
+          <div class="auth-feature"><span>💳</span><div><strong>Naira Wallet (Monnify API)</strong><p>Deposits, intra-wallet transfers, auto receipts, PIN & security token validation.</p></div></div>
+          <div class="auth-feature"><span>📱</span><div><strong>Data &amp; Airtime</strong><p>Instant MTN, Airtel, Glo &amp; 9mobile bundles with confirmation alerts.</p></div></div>
+          <div class="auth-feature"><span>🍲</span><div><strong>Food, Laundry, Shop &amp; Flexi Errand</strong><p>End-to-end ordering, recurring food subscriptions, approval flows &amp; ratings.</p></div></div>
+          <div class="auth-feature"><span>🚚</span><div><strong>Intra &amp; Inter-State Logistics</strong><p>Synced operator dispatch across all services with live SMS &amp; push tracking.</p></div></div>
+          <div class="auth-feature"><span>📈</span><div><strong>Crowd Funding &amp; Investment Finance</strong><p>Community campaigns with live updates and fixed-yield Naira investment plans.</p></div></div>
+        </div>
+        <div class="demo-box">
+          <div class="demo-box-title">Quick 1-Click Role Access (Demo PIN: <code>1234</code>)</div>
+          <div class="demo-btn-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.COD.quickLogin('customer')">👤 Customer</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.COD.quickLogin('operator')">🚚 Operator</button>
+            <button type="button" class="btn btn-accent btn-sm" onclick="window.COD.quickLogin('admin')">🛡️ Admin</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="tabs auth-tabs">
+          <button type="button" id="tab-signin" class="tab active" onclick="window.COD.switchAuthTab('signin')">Sign In</button>
+          <button type="button" id="tab-signup" class="tab" onclick="window.COD.switchAuthTab('signup')">Sign Up (3-Step)</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="form-signin" class="stack" onsubmit="window.COD.handleSignIn(event)">
+          <div>
+            <label>Email or Phone Number</label>
+            <input type="text" id="signin-identifier" placeholder="customer@callondemandbiz.com" required />
+          </div>
+          <div>
+            <label>Password</label>
+            <input type="password" id="signin-password" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In to Platform</button>
+          <p class="hint">Seeded accounts: <code>customer@callondemandbiz.com</code> / <code>Customer@123</code>, <code>operator@callondemandbiz.com</code> / <code>Operator@123</code>, <code>admin@callondemandbiz.com</code> / <code>Admin@123</code>.</p>
+        </form>
+
+        <!-- 3-Step Sign Up Flow -->
+        <div id="signup-flow" class="hidden">
+          <div class="stepper">
+            <div class="step active" id="step-ind-1"><span>1</span>Verify Account</div>
+            <div class="step" id="step-ind-2"><span>2</span>Password &amp; Profile</div>
+            <div class="step" id="step-ind-3"><span>3</span>Bank Name Match</div>
+          </div>
+
+          <!-- Step 1: Register & Verify OTP -->
+          <form id="form-signup-1" class="stack" onsubmit="window.COD.handleSignUpStep1(event)">
+            <div>
+              <label>Full Legal Name (must match bank account)</label>
+              <input type="text" id="su-fullname" placeholder="e.g. Ibrahim Musa" required />
+            </div>
+            <div class="grid-2">
+              <div>
+                <label>Email Address</label>
+                <input type="email" id="su-email" placeholder="you@example.com" required />
+              </div>
+              <div>
+                <label>Phone Number</label>
+                <input type="tel" id="su-phone" placeholder="08012345678" required />
+              </div>
+            </div>
+            <div>
+              <label>Account Role</label>
+              <select id="su-role">
+                <option value="customer">Customer (Use all services)</option>
+                <option value="operator">Operator (Deliveries &amp; Errands)</option>
+                <option value="admin">Admin (Manage platform)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account &amp; Send Verification Code</button>
+          </form>
+
+          <!-- Step 1b: OTP Verify -->
+          <form id="form-signup-otp" class="stack hidden" onsubmit="window.COD.handleVerifyOtp(event)">
+            <div class="alert alert-info" id="otp-banner">Enter the 6-digit verification code sent via SMS.</div>
+            <div>
+              <label>6-Digit Verification Code</label>
+              <input type="text" id="su-otp" maxlength="6" placeholder="123456" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Verify Account</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="window.COD.resendOtp()">Resend Code</button>
+          </form>
+
+          <!-- Step 2: Set Password, PIN & Complete Profile -->
+          <form id="form-signup-2" class="stack hidden" onsubmit="window.COD.handleSignUpStep2(event)">
+            <div class="grid-2">
+              <div>
+                <label>Create Password</label>
+                <input type="password" id="su-password" minlength="6" placeholder="Min 6 characters" required />
+              </div>
+              <div>
+                <label>4-Digit Wallet PIN</label>
+                <input type="password" id="su-pin" maxlength="4" pattern="\d{4}" placeholder="e.g. 1234" required />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label>State</label>
+                <select id="su-state">
+                  <option>Lagos</option><option>Abuja (FCT)</option><option>Kano</option><option>Rivers</option>
+                  <option>Kaduna</option><option>Oyo</option><option>Enugu</option><option>Zamfara</option>
+                </select>
+              </div>
+              <div>
+                <label>City / LGA</label>
+                <input type="text" id="su-city" placeholder="e.g. Ikeja / Wuse" required />
+              </div>
+            </div>
+            <div>
+              <label>Street Address</label>
+              <input type="text" id="su-address" placeholder="House no., street name, landmark" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Password &amp; Profile →</button>
+          </form>
+
+          <!-- Step 3: Verify Bank Account (Name Matching) -->
+          <form id="form-signup-3" class="stack hidden" onsubmit="window.COD.handleSignUpStep3(event)">
+            <div class="alert alert-info">
+              Verify your Nigerian bank account via Monnify. Your account name is matched against your profile name. (Tip: use any 10 digits to match, or end with <code>9999</code> to test mismatch rejection!)
+            </div>
+            <div>
+              <label>Select Bank</label>
+              <select id="su-bank-code" required></select>
+            </div>
+            <div>
+              <label>10-Digit Account Number (NUBAN)</label>
+              <input type="text" id="su-account-number" maxlength="10" pattern="\d{10}" placeholder="0123456789" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Verify Bank Account (Name Match)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="window.COD.finishOnboardingSkipBank()">Skip for now (verify later in Profile)</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-mark sm"><img src="/assets/icon.jpg" alt="COD" /></div>
+        <div>
+          <div class="sidebar-title">Call on Demand</div>
+          <div class="role-badge" id="sidebar-role-badge">Customer</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="role-switcher-mini">
+          <span class="muted xs">Switch Demo Role:</span>
+          <div class="mini-pills">
+            <button type="button" onclick="window.COD.quickLogin('customer')" title="Switch to Customer">Customer</button>
+            <button type="button" onclick="window.COD.quickLogin('operator')" title="Switch to Operator">Operator</button>
+            <button type="button" onclick="window.COD.quickLogin('admin')" title="Switch to Admin">Admin</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block btn-sm" onclick="window.COD.logout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" onclick="window.COD.toggleSidebar()">☰</button>
+          <div>
+            <h2 id="page-title">Dashboard</h2>
+            <div class="muted xs" id="page-subtitle">Synced across all Call on Demand services</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="wallet-pill" onclick="window.COD.navigate('wallet')" title="Open Naira Wallet">
+            <span class="muted xs">Naira Wallet</span>
+            <strong id="topbar-balance">₦0</strong>
+          </div>
+          <button type="button" class="icon-btn notif-btn" onclick="window.COD.navigate('notifications')" title="Notifications & SMS">
+            🔔 <span id="notif-badge" class="badge hidden">0</span>
+          </button>
+          <div class="user-chip" onclick="window.COD.navigate('profile')">
+            <div class="avatar" id="topbar-avatar">U</div>
+            <div class="hide-sm">
+              <div id="topbar-name" class="sm bold">User</div>
+              <div id="topbar-wallet-id" class="muted xs">COD-000000</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="view-root"></main>
+    </div>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="if(event.target===this) window.COD.closeModal()">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/views-customer.js"></script>
+  <script src="/js/views-operator.js"></script>
+  <script src="/js/views-admin.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
