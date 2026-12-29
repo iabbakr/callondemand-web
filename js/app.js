@@ -492,6 +492,7 @@ window.COD = (function () {
         <div class="between"><h3>🧾 Auto Transaction Receipt</h3><button class="btn btn-ghost btn-xs" onclick="window.COD.closeModal()">✕</button></div>
         <div class="receipt-sheet" id="printable-receipt">
           <div style="text-align:center;margin-bottom:14px">
+            <img src="/assets/icon.png" alt="Call on Demand" style="width:48px;height:48px;border-radius:50%;margin-bottom:6px;object-fit:cover" />
             <div style="font-weight:800;font-size:18px;color:#1E56A0">CALL ON DEMAND</div>
             <div style="font-size:12px;color:#64748b">Official Automated Transaction Receipt</div>
             <div style="font-size:28px;font-weight:900;margin:10px 0;color:${r.type === 'credit' ? '#2E7D32' : '#1A1A1A'}">${r.type === 'credit' ? '+' : ''}${naira(r.amount)}</div>
