@@ -33,6 +33,8 @@ html, body {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
+  overflow-x: hidden;
+  touch-action: manipulation;
   -webkit-font-smoothing: antialiased;
 }
 .hidden { display: none !important; }
@@ -122,6 +124,20 @@ textarea { min-height: 76px; resize: vertical; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.span-2 { grid-column: span 2; }
+.inline-input-sm { width: 120px; }
+.inline-input-md { width: 165px; }
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(15, 23, 42, 0.48);
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
 
 /* Auth Screen */
 .auth-screen {
@@ -571,15 +587,234 @@ tr:hover td { background: #FAF8FF; }
 .mobile-only { display: none; }
 
 @media (max-width: 960px) {
-  .auth-shell { grid-template-columns: 1fr; }
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-3 { grid-template-columns: repeat(2, 1fr); }
-  .sidebar { position: fixed; left: -275px; z-index: 50; transition: left 0.2s; box-shadow: var(--shadow-lg); }
+  .auth-shell { grid-template-columns: 1fr; gap: 14px; max-width: 520px; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .span-2 { grid-column: auto; }
+  .sidebar {
+    position: fixed;
+    left: -275px;
+    top: 0;
+    bottom: 0;
+    z-index: 60;
+    transition: left 0.2s ease;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.16);
+  }
   .sidebar.open { left: 0; }
   .mobile-only { display: inline-flex; }
 }
+
 @media (max-width: 640px) {
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .hide-sm { display: none; }
-  .content { padding: 14px; }
+  /* Firm, anchored mobile layout — compact fonts, smaller icons, no excessive floating shadows */
+  body { font-size: 13px; }
+  .hide-sm { display: none !important; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stack { gap: 10px; }
+  .row { gap: 7px; }
+  .between { gap: 8px; }
+
+  /* Compact Demo Ribbon */
+  .demo-ribbon {
+    padding: 6px 12px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  .demo-ribbon .btn { padding: 3px 8px; font-size: 10.5px; }
+
+  /* Compact Auth Screen — above-the-fold, firm edges */
+  .auth-screen {
+    padding: 12px;
+    align-items: flex-start;
+    background: var(--bg);
+  }
+  .auth-brand-panel {
+    padding: 16px;
+    border-radius: 14px;
+    gap: 12px;
+    box-shadow: none;
+  }
+  .auth-feature-list { display: none; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 10px; }
+  .brand-logo { gap: 10px; }
+  .brand-logo h1 { font-size: 17px; }
+  .brand-logo p { font-size: 11.5px; }
+  .demo-box { padding: 10px; border-radius: 10px; }
+  .demo-box-title { font-size: 11px; margin-bottom: 8px; }
+  .demo-btn-row { gap: 6px; }
+  .demo-btn-row .btn { padding: 7px 6px; font-size: 11.5px; border-radius: 8px; }
+  .auth-card {
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+  .tabs { margin-bottom: 14px; padding: 3px; }
+  .tab { padding: 7px 8px; font-size: 12.5px; }
+  .stepper { gap: 5px; margin-bottom: 12px; }
+  .step { font-size: 10.5px; padding: 6px 5px; gap: 4px; }
+  .step span { width: 17px; height: 17px; font-size: 10px; }
+
+  /* Firm Mobile Topbar */
+  .topbar {
+    padding: 8px 12px;
+    gap: 8px;
+    backdrop-filter: none;
+    background: #FFFFFF;
+  }
+  .topbar-left, .topbar-right { gap: 6px; min-width: 0; }
+  .topbar-left > div { min-width: 0; }
+  .topbar h2 {
+    font-size: 14.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+  }
+  #page-subtitle { display: none; }
+  .icon-btn { padding: 6px 9px; font-size: 14px; border-radius: 9px; }
+  .wallet-pill { padding: 4px 9px; border-radius: 9px; }
+  .wallet-pill span { font-size: 9.5px; }
+  .wallet-pill strong { font-size: 12.5px; }
+  .user-chip { padding: 3px; border-radius: 50%; background: transparent; border: none; }
+  .avatar { width: 28px; height: 28px; font-size: 11.5px; }
+
+  /* Firm Mobile Content Area + Space for Bottom Bar */
+  .content {
+    padding: 10px 10px calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Firm Cards — Crisp 1px borders, no heavy floating elevation */
+  .card {
+    padding: 13px;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+  .card-header { margin-bottom: 10px; gap: 8px; }
+  .card h3 { font-size: 14px; }
+  .card h4 { font-size: 13px; }
+
+  /* Hero Wallet Card — Compact & Firm */
+  .hero-wallet {
+    padding: 15px;
+    border-radius: 14px;
+    gap: 12px;
+    box-shadow: none;
+  }
+  .balance-big { font-size: 24px; margin: 4px 0; }
+  .hero-wallet .row { gap: 6px; }
+  .hero-wallet .btn { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+
+  /* Compact KPI Cards */
+  .kpi-card {
+    padding: 11px;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  .kpi-label { font-size: 10px; }
+  .kpi-value { font-size: 17px; margin-top: 4px; }
+  .kpi-sub { font-size: 10.5px; }
+
+  /* Compact 3-Column App-Style Service Grid with Smaller Icons */
+  .service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .service-tile {
+    padding: 10px 6px;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  .service-tile:hover { transform: none; box-shadow: none; }
+  .service-tile .tile-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+  .service-tile .tile-name { font-size: 11px; line-height: 1.25; }
+  .service-tile .tile-sub { display: none; }
+
+  /* Compact Item Cards, Icons, Badges & Buttons */
+  .item-card { padding: 12px; border-radius: 11px; gap: 8px; }
+  .item-emoji { font-size: 22px; }
+  .price-tag { font-size: 15px; }
+  .pill { font-size: 10px; padding: 2px 7px; }
+  .btn { padding: 8px 12px; font-size: 12.5px; border-radius: 9px; }
+  .btn:hover { transform: none; }
+  .btn-sm { padding: 6px 10px; font-size: 11.5px; }
+  .btn-xs { padding: 4px 8px; font-size: 10.5px; }
+  label { font-size: 11.5px; margin-bottom: 4px; }
+  input, select, textarea { padding: 9px 10px; font-size: 13.5px; border-radius: 9px; }
+  .inline-input-sm, .inline-input-md { width: 100%; min-width: 0; }
+
+  /* Compact Tables */
+  table { font-size: 12px; }
+  th, td { padding: 8px 8px; }
+  th { font-size: 10px; }
+
+  /* Firm Bottom-Sheet Modals on Mobile */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-card {
+    max-width: 100%;
+    border-radius: 18px 18px 0 0;
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    max-height: 88vh;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+  .receipt-sheet { padding: 14px; }
+  .receipt-row { font-size: 12px; }
+
+  /* Firm Mobile Toasts above Bottom Bar */
+  .toast-container {
+    left: 10px;
+    right: 10px;
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+  }
+  .toast { padding: 10px 12px; font-size: 12px; border-radius: 10px; }
+
+  /* Firm Native-Style Mobile Bottom Navigation Bar */
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: #FFFFFF;
+    border-top: 1px solid var(--border);
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom, 0px));
+  }
+  .mb-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 2px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .mb-item .mb-icon { font-size: 17px; line-height: 1.1; }
+  .mb-item.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+
+@media (max-width: 360px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar h2 { max-width: 105px; font-size: 13.5px; }
 }

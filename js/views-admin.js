@@ -182,8 +182,8 @@ window.CODAdminViews = (function () {
                       ${
                         o.status === 'awaiting_approval'
                           ? `<div class="row">
-                              <input type="number" id="adj-${o.id}" value="${o.totalAmount}" style="width:120px" title="Confirmed Total" />
-                              <input type="text" id="note-${o.id}" placeholder="Approval note..." style="width:180px" />
+                              <input type="number" id="adj-${o.id}" value="${o.totalAmount}" class="inline-input-sm" title="Confirmed Total" />
+                              <input type="text" id="note-${o.id}" placeholder="Approval note..." class="inline-input-md" />
                               <button class="btn btn-primary btn-xs" onclick="window.CODAdminViews.decideLaundry('${o.id}','approved')">✓ Approve</button>
                               <button class="btn btn-danger btn-xs" onclick="window.CODAdminViews.decideLaundry('${o.id}','rejected')">✕ Reject</button>
                             </div>`
@@ -387,7 +387,7 @@ window.CODAdminViews = (function () {
                     <td>${statusPill(t.status)}</td>
                     <td>
                       <div class="row">
-                        <select id="op-sel-${t.id}" style="width:155px">
+                        <select id="op-sel-${t.id}" class="inline-input-md">
                           <option value="">-- Select Operator --</option>
                           ${operators.map((op) => `<option value="${op.id}" ${op.id === t.operatorId ? 'selected' : ''}>${esc(op.fullName)} (${esc(op.state)})</option>`).join('')}
                         </select>
@@ -692,7 +692,7 @@ window.CODAdminViews = (function () {
                 </td>
                 <td class="right bold">${naira(u.balance)}</td>
                 <td>
-                  <select onchange="window.CODAdminViews.changeRole('${u.id}', this.value)" style="width:120px">
+                  <select onchange="window.CODAdminViews.changeRole('${u.id}', this.value)" class="inline-input-sm">
                     <option value="customer" ${u.role === 'customer' ? 'selected' : ''}>Customer</option>
                     <option value="operator" ${u.role === 'operator' ? 'selected' : ''}>Operator</option>
                     <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>

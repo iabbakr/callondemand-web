@@ -470,7 +470,7 @@ window.CODCustomerViews = (function () {
     root.innerHTML = `
       <div class="stack">
         <div class="grid-3">
-          <div style="grid-column: span 2" class="stack">
+          <div class="stack span-2">
             <div class="card">
               <div class="card-header">
                 <h3>🍛 Food Menu Cards</h3>
@@ -719,7 +719,7 @@ window.CODCustomerViews = (function () {
         </div>
 
         <div class="grid-3">
-          <div style="grid-column: span 2" class="card">
+          <div class="card span-2">
             <div class="card-header"><h3>👔 Laundry Services &amp; Pricing Card</h3></div>
             <div class="grid-2">
               ${services.map((s) => `
@@ -870,7 +870,7 @@ window.CODCustomerViews = (function () {
     root.innerHTML = `
       <div class="stack">
         <div class="grid-3">
-          <div style="grid-column: span 2" class="card">
+          <div class="card span-2">
             <div class="card-header"><h3>🛒 Available Shop Items</h3></div>
             <div class="grid-2">
               ${items.map((it) => `

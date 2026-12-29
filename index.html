@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6200EE" />
   <title>Call on Demand — Super-App Platform</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <!-- PREVIEW MODE BANNER (Visible while DEMO_MODE=true for team review) -->
   <div id="demo-ribbon" class="demo-ribbon hidden">
-    <span>✨ <strong>Team Review Preview Mode</strong> — Seeded live interactive data across Customer, Operator &amp; Admin portals (Demo PIN: <code>1234</code>). Set <code>DEMO_MODE=false</code> when ready to switch to live backend.</span>
-    <button type="button" class="btn btn-xs btn-ghost" onclick="window.COD.resetDemoData()">↺ Reset Demo Data</button>
+    <span>✨ <strong>Preview Mode</strong><span class="hide-sm"> — Seeded live data across Customer, Operator &amp; Admin portals</span> (PIN: <code>1234</code>)</span>
+    <button type="button" class="btn btn-xs btn-ghost" onclick="window.COD.resetDemoData()">↺ Reset</button>
   </div>
   <!-- AUTH / ONBOARDING SCREEN -->
   <div id="auth-screen" class="auth-screen hidden">
@@ -161,6 +162,7 @@
 
   <!-- MAIN APPLICATION SHELL -->
   <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" onclick="window.COD.toggleSidebar(false)"></div>
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="brand-mark sm"><img src="/assets/icon.jpg" alt="COD" /></div>
@@ -214,6 +216,9 @@
 
       <main class="content" id="view-root"></main>
     </div>
+
+    <!-- FIRM MOBILE BOTTOM NAVIGATION -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile Navigation"></nav>
   </div>
 
   <!-- MODAL CONTAINER -->

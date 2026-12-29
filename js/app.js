@@ -171,6 +171,30 @@ window.COD = (function () {
     } catch {}
   }
 
+  const MOBILE_TABS_BY_ROLE = {
+    customer: [
+      { id: 'dashboard', icon: '🏠', label: 'Home' },
+      { id: 'wallet', icon: '💳', label: 'Wallet' },
+      { id: 'food', icon: '🍛', label: 'Food' },
+      { id: 'logistics', icon: '🚚', label: 'Logistics' },
+      { id: '__menu__', icon: '☰', label: 'More' },
+    ],
+    operator: [
+      { id: 'operator-dashboard', icon: '🚚', label: 'Tasks' },
+      { id: 'wallet', icon: '💳', label: 'Wallet' },
+      { id: 'notifications', icon: '🔔', label: 'Alerts' },
+      { id: 'profile', icon: '👤', label: 'Profile' },
+      { id: '__menu__', icon: '☰', label: 'Menu' },
+    ],
+    admin: [
+      { id: 'admin-overview', icon: '📊', label: 'Overview' },
+      { id: 'admin-laundry', icon: '👔', label: 'Laundry' },
+      { id: 'admin-logistics', icon: '🚚', label: 'Dispatch' },
+      { id: 'admin-broadcast', icon: '📢', label: 'Alerts' },
+      { id: '__menu__', icon: '☰', label: 'More' },
+    ],
+  };
+
   function renderSidebar() {
     const items = NAV_BY_ROLE[state.user.role] || NAV_BY_ROLE.customer;
     const nav = document.getElementById('sidebar-nav');
@@ -181,11 +205,23 @@ window.COD = (function () {
           : `<button type="button" class="nav-item ${state.currentView === item.id ? 'active' : ''}" data-view="${item.id}" onclick="window.COD.navigate('${item.id}')"><span>${item.icon}</span><span>${esc(item.label)}</span></button>`
       )
       .join('');
+
+    const bottomNav = document.getElementById('mobile-bottom-nav');
+    if (bottomNav) {
+      const tabs = MOBILE_TABS_BY_ROLE[state.user.role] || MOBILE_TABS_BY_ROLE.customer;
+      bottomNav.innerHTML = tabs
+        .map((t) =>
+          t.id === '__menu__'
+            ? `<button type="button" class="mb-item" onclick="window.COD.toggleSidebar()"><span class="mb-icon">${t.icon}</span><span>${esc(t.label)}</span></button>`
+            : `<button type="button" class="mb-item ${state.currentView === t.id ? 'active' : ''}" onclick="window.COD.navigate('${t.id}')"><span class="mb-icon">${t.icon}</span><span>${esc(t.label)}</span></button>`
+        )
+        .join('');
+    }
   }
 
   async function navigate(viewId) {
     state.currentView = viewId;
-    document.getElementById('sidebar')?.classList.remove('open');
+    toggleSidebar(false);
     renderSidebar();
     const [title, sub] = VIEW_META[viewId] || ['Call on Demand', ''];
     document.getElementById('page-title').textContent = title;
@@ -418,8 +454,14 @@ window.COD = (function () {
     toast('Seeded demo data reset to fresh state!', 'info');
   }
 
-  function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
+  function toggleSidebar(force) {
+    const sb = document.getElementById('sidebar');
+    const bd = document.getElementById('sidebar-backdrop');
+    if (!sb) return;
+    const nextOpen = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+    sb.classList.toggle('open', nextOpen);
+    bd?.classList.toggle('hidden', !nextOpen);
+    document.body.style.overflow = nextOpen ? 'hidden' : '';
   }
 
   // ============================================
