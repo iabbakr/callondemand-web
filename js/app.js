@@ -148,7 +148,7 @@ window.COD = (function () {
   function showWebPushNotification(title, body) {
     if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
       try {
-        new Notification(title, { body, icon: '/assets/icon.jpg' });
+        new Notification(title, { body, icon: '/assets/icon.png' });
       } catch {}
     }
   }
@@ -492,7 +492,7 @@ window.COD = (function () {
         <div class="between"><h3>🧾 Auto Transaction Receipt</h3><button class="btn btn-ghost btn-xs" onclick="window.COD.closeModal()">✕</button></div>
         <div class="receipt-sheet" id="printable-receipt">
           <div style="text-align:center;margin-bottom:14px">
-            <div style="font-weight:800;font-size:18px;color:#6200EE">CALL ON DEMAND</div>
+            <div style="font-weight:800;font-size:18px;color:#1E56A0">CALL ON DEMAND</div>
             <div style="font-size:12px;color:#64748b">Official Automated Transaction Receipt</div>
             <div style="font-size:28px;font-weight:900;margin:10px 0;color:${r.type === 'credit' ? '#2E7D32' : '#1A1A1A'}">${r.type === 'credit' ? '+' : ''}${naira(r.amount)}</div>
             <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#E8F5E9;color:#2E7D32;font-size:11px;font-weight:700">${esc(String(r.status || 'SUCCESS').toUpperCase())}</span>
