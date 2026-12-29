@@ -36,6 +36,20 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 .hidden { display: none !important; }
+.demo-ribbon {
+  background: #3700B3;
+  color: #FFFFFF;
+  padding: 8px 18px;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.demo-ribbon code { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
+.demo-ribbon .btn { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.35); }
+.demo-ribbon .btn:hover { background: #FFFFFF; color: #3700B3; }
 .muted { color: var(--muted); }
 .xs { font-size: 12px; }
 .sm { font-size: 13px; }

@@ -5,6 +5,7 @@ window.CODApi = (function () {
       ? 'http://localhost:3000'
       : 'https://callondemand-backend.onrender.com';
   const API_BASE = String(window.COD_CONFIG?.API_BASE_URL || DEFAULT_API).replace(/\/+$/, '');
+  const DEMO_MODE = window.COD_CONFIG?.DEMO_MODE !== false;
 
   function getApiUrl(path) {
     if (/^https?:\/\//i.test(path)) return path;
@@ -57,6 +58,11 @@ window.CODApi = (function () {
     };
     const token = getToken();
     if (token) headers.Authorization = `Bearer ${token}`;
+
+    // Use built-in seeded preview engine when DEMO_MODE is active (no backend setup required for team review)
+    if (DEMO_MODE && window.CODDemoEngine) {
+      return window.CODDemoEngine.handle(path, { ...options, headers });
+    }
 
     const res = await fetch(getApiUrl(path), {
       ...options,
@@ -171,5 +177,6 @@ window.CODApi = (function () {
     request,
     requestSecurityToken,
     statusPill,
+    isDemoMode: () => DEMO_MODE,
   };
 })();

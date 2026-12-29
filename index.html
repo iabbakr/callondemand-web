@@ -7,6 +7,11 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <!-- PREVIEW MODE BANNER (Visible while DEMO_MODE=true for team review) -->
+  <div id="demo-ribbon" class="demo-ribbon hidden">
+    <span>✨ <strong>Team Review Preview Mode</strong> — Seeded live interactive data across Customer, Operator &amp; Admin portals (Demo PIN: <code>1234</code>). Set <code>DEMO_MODE=false</code> when ready to switch to live backend.</span>
+    <button type="button" class="btn btn-xs btn-ghost" onclick="window.COD.resetDemoData()">↺ Reset Demo Data</button>
+  </div>
   <!-- AUTH / ONBOARDING SCREEN -->
   <div id="auth-screen" class="auth-screen hidden">
     <div class="auth-shell">
@@ -220,6 +225,7 @@
   <div id="toast-container" class="toast-container"></div>
 
   <script src="/config.js"></script>
+  <script src="/js/demo-engine.js"></script>
   <script src="/js/api.js"></script>
   <script src="/js/views-customer.js"></script>
   <script src="/js/views-operator.js"></script>

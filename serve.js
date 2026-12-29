@@ -24,7 +24,10 @@ const API_BASE_URL = (
   'http://localhost:3000'
 ).replace(/\/+$/, '');
 
+const DEMO_MODE = String(process.env.DEMO_MODE ?? process.env.NEXT_PUBLIC_DEMO_MODE ?? 'true').toLowerCase() !== 'false';
+
 const PUBLIC_CONFIG = {
+  DEMO_MODE,
   API_BASE_URL,
   BACKEND_URL: API_BASE_URL,
   FIREBASE: {

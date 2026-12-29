@@ -83,6 +83,9 @@ window.COD = (function () {
   // INIT & AUTH
   // ============================================
   async function init() {
+    if (window.CODApi.isDemoMode?.()) {
+      document.getElementById('demo-ribbon')?.classList.remove('hidden');
+    }
     if (getToken()) {
       try {
         await refreshUser();
@@ -407,6 +410,14 @@ window.COD = (function () {
     toast('Signed out.', 'info');
   }
 
+  function resetDemoData() {
+    window.CODDemoEngine?.resetDemo();
+    setToken('');
+    state.user = null;
+    showAuthScreen();
+    toast('Seeded demo data reset to fresh state!', 'info');
+  }
+
   function toggleSidebar() {
     document.getElementById('sidebar').classList.toggle('open');
   }
@@ -550,6 +561,7 @@ window.COD = (function () {
     handleSignUpStep3,
     finishOnboardingSkipBank,
     logout,
+    resetDemoData,
     toggleSidebar,
     openModal,
     closeModal,
